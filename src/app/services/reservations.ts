@@ -10,7 +10,13 @@ export class Reservations {
 
   reserver(reservation: Omit<Reservation, 'id' | 'dateReservation'>): boolean {
     const evenement = this.evenements.getEvenement(reservation.evenementId);
-    if (!evenement || reservation.nbPlaces < 1) return false;
+    if (
+      !evenement ||
+      !Number.isInteger(reservation.nbPlaces) ||
+      reservation.nbPlaces < 1 ||
+      reservation.nbPlaces > 4 ||
+      this.evenements.estPasse(evenement)
+    ) return false;
 
     const placesRestantes = this.evenements.placesRestantes(evenement);
     if (placesRestantes < reservation.nbPlaces) return false;
@@ -28,9 +34,9 @@ export class Reservations {
     return true;
   }
 
-  annuler(id: number): void {
+  annuler(id: number, email?: string): boolean {
     const reservation = this._reservations().find((item) => item.id === id);
-    if (!reservation) return;
+    if (!reservation || (email !== undefined && reservation.email !== email)) return false;
 
     this._reservations.update((reservations) => reservations.filter((item) => item.id !== id));
     const evenement = this.evenements.getEvenement(reservation.evenementId);
@@ -40,6 +46,7 @@ export class Reservations {
         placesReservees: Math.max(0, evenement.placesReservees - reservation.nbPlaces),
       });
     }
+    return true;
   }
 
   reservationsUtilisateur(email: string): Reservation[] {

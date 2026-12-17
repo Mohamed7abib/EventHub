@@ -40,7 +40,7 @@
     } @else if (estPasse()) {
       <button type="button" disabled>Evenement termine</button>
     } @else {
-      <button type="button" disabled>Réserver</button>
+      <a class="reserver" [routerLink]="['/evenements', evenement.id, 'reserver']">Réserver</a>
     }
   </main>
 } @else {

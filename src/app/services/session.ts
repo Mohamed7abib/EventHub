@@ -39,11 +39,11 @@ const COMPTES_DEMO: readonly {
   {
     email: 'etudiant@iset.tn',
     motDePasse: 'etudiant123',
-    utilisateur: { email: 'etudiant@iset.tn', nom: 'Etudiant', role: 'etudiant' },
+    utilisateur: { email: 'etudiant@iset.tn', nom: 'Etudiant ISET', role: 'etudiant' },
   },
   {
     email: 'club@iset.tn',
     motDePasse: 'club123',
-    utilisateur: { email: 'club@iset.tn', nom: 'Club organisateur', role: 'organisateur' },
+    utilisateur: { email: 'club@iset.tn', nom: 'Club Organisateur', role: 'organisateur' },
   },
 ];

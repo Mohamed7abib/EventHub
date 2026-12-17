@@ -20,4 +20,5 @@ progress { width: 100%; height: 1rem; margin-top: .5rem; }
 .inscrit { padding: .75rem; border-radius: .5rem; background: #dcfce7; color: #166534; font-weight: 700; }
 button { padding: .75rem 1rem; border: 0; border-radius: .5rem; background: #2563eb; color: #fff; }
 button:disabled { cursor: not-allowed; background: #94a3b8; }
+.reserver { display: inline-block; padding: .75rem 1rem; border-radius: .5rem; background: #2563eb; color: #fff; text-decoration: none; }
 .inconnu { text-align: center; }

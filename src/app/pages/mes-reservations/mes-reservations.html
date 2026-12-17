@@ -1,0 +1,26 @@
+<main class="mes-reservations">
+  <h1>Mes réservations</h1>
+
+  @if (reservationsUtilisateur().length === 0) {
+    <section class="vide">
+      <p>Vous n’avez aucune réservation pour le moment.</p>
+      <a routerLink="/evenements">Découvrir les événements</a>
+    </section>
+  } @else {
+    <section class="liste">
+      @for (item of reservationsUtilisateur(); track item.reservation.id) {
+        <article class="reservation">
+          @if (item.evenement; as evenement) {
+            <h2>{{ evenement.titre }}</h2>
+            <p>Date de l’événement : {{ evenement.date | date:'d MMMM y, HH:mm' }}</p>
+          } @else {
+            <h2>Événement supprimé</h2>
+          }
+          <p>Nombre de places : {{ item.reservation.nbPlaces }}</p>
+          <p>Réservé le : {{ item.reservation.dateReservation | date:'d MMMM y, HH:mm' }}</p>
+          <button type="button" (click)="annuler(item.reservation.id)">Annuler la réservation</button>
+        </article>
+      }
+    </section>
+  }
+</main>

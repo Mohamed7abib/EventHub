@@ -7,7 +7,9 @@
       @if (utilisateur.role === 'organisateur') {
         <a routerLink="/organisateur/evenements/nouveau">Nouvel evenement</a>
       }
-      <span>Mes reservations ({{ nombreReservations }})</span>
+      <a routerLink="/mes-reservations" routerLinkActive="active">
+        Mes réservations ({{ nombreReservations }})
+      </a>
       <button type="button" (click)="deconnecter()">Se deconnecter</button>
     } @else {
       <a routerLink="/connexion" routerLinkActive="active">Se connecter</a>
