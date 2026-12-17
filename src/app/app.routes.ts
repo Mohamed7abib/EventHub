@@ -38,6 +38,12 @@ export const routes: Routes = [
     canActivateChild: [organisateurGuard],
     children: [
       {
+        path: 'nouveau',
+        loadComponent: () =>
+          import('./pages/nouvel-evenement/nouvel-evenement')
+            .then((module) => module.NouvelEvenement),
+      },
+      {
         path: '**',
         loadComponent: () =>
           import('./pages/page-404/page-404')

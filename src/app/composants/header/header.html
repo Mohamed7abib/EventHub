@@ -5,7 +5,7 @@
     @if (session.utilisateur(); as utilisateur) {
       <span>Bonjour, {{ utilisateur.nom }}</span>
       @if (utilisateur.role === 'organisateur') {
-        <a routerLink="/organisateur/evenements/nouveau">Nouvel evenement</a>
+        <a routerLink="/organisateur/nouveau">Nouvel evenement</a>
       }
       <a routerLink="/mes-reservations" routerLinkActive="active">
         Mes réservations ({{ nombreReservations }})
