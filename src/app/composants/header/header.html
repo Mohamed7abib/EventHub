@@ -8,11 +8,9 @@
         <a routerLink="/organisateur/evenements/nouveau">Nouvel evenement</a>
       }
       <span>Mes reservations ({{ nombreReservations }})</span>
-      <button type="button" (click)="session.deconnecter()">Se deconnecter</button>
+      <button type="button" (click)="deconnecter()">Se deconnecter</button>
     } @else {
-      <button type="button" (click)="session.connecter({ email: 'etudiant@eventhub.local', nom: 'Etudiant EventHub', role: 'etudiant' })">
-        Se connecter
-      </button>
+      <a routerLink="/connexion" routerLinkActive="active">Se connecter</a>
     }
   </nav>
 </header>
