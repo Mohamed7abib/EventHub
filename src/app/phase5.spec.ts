@@ -8,7 +8,7 @@ import { ReservationEvenement } from './pages/reservation-evenement/reservation-
 import { Evenements } from './services/evenements';
 import { Reservations } from './services/reservations';
 import { Session } from './services/session';
-import { nomCompletValidator, placesRestantesValidator } from './validateurs/reservation-validators';
+import { nomCompletValidator, placesDisponibles } from './validateurs/reservation-validators';
 
 describe('Phase 5 reservations', () => {
   beforeEach(() => {
@@ -24,7 +24,7 @@ describe('Phase 5 reservations', () => {
     nom.setValue('Nour Ben Ali');
     expect(nom.valid).toBe(true);
 
-    const places = new FormControl(2, placesRestantesValidator(1));
+    const places = new FormControl(2, placesDisponibles(1));
     expect(places.hasError('placesInsuffisantes')).toBe(true);
     places.setValue(1);
     expect(places.valid).toBe(true);

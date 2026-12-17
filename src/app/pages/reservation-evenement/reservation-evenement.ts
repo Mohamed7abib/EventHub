@@ -6,7 +6,7 @@ import { Evenements } from '../../services/evenements';
 import { Reservations } from '../../services/reservations';
 import { Session } from '../../services/session';
 import { EtatPlacesPipe } from '../../pipes/etat-places.pipe';
-import { nomCompletValidator, placesRestantesValidator } from '../../validateurs/reservation-validators';
+import { nomCompletValidator, placesDisponibles } from '../../validateurs/reservation-validators';
 
 @Component({
   selector: 'app-reservation-evenement',
@@ -49,7 +49,7 @@ export class ReservationEvenement implements OnInit {
 
   ngOnInit(): void {
     this.formulaire.controls.nbPlaces.addValidators(
-      placesRestantesValidator(this.placesRestantes()),
+      placesDisponibles(this.placesRestantes()),
     );
     this.formulaire.controls.nbPlaces.updateValueAndValidity({ emitEvent: false });
   }
@@ -81,7 +81,7 @@ export class ReservationEvenement implements OnInit {
         Validators.required,
         Validators.min(1),
         Validators.max(4),
-        placesRestantesValidator(this.placesRestantes()),
+        placesDisponibles(this.placesRestantes()),
       ]);
       this.formulaire.controls.nbPlaces.updateValueAndValidity();
       this.formulaire.controls.nbPlaces.markAsTouched();

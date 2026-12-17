@@ -21,7 +21,9 @@ describe('Phase 7 local persistence', () => {
       gratuit: true,
     });
 
-    const reloaded = TestBed.runInInjectionContext(() => new Evenements());
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({});
+    const reloaded = TestBed.inject(Evenements);
     expect(reloaded.getEvenement(nouvelEvenement.id)).toEqual(nouvelEvenement);
   });
 
@@ -37,16 +39,20 @@ describe('Phase 7 local persistence', () => {
       nbPlaces: 2,
     })).toBe(true);
 
-    const reloadedEvenements = TestBed.runInInjectionContext(() => new Evenements());
-    const reloadedReservations = TestBed.runInInjectionContext(() => new Reservations());
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({});
+    const reloadedEvenements = TestBed.inject(Evenements);
+    const reloadedReservations = TestBed.inject(Reservations);
     expect(reloadedEvenements.getEvenement(1)?.placesReservees).toBe(initialPlaces + 2);
     expect(reloadedReservations.reservationsUtilisateur('etudiant@iset.tn')).toHaveLength(1);
 
     const savedReservation = reloadedReservations.reservationsUtilisateur('etudiant@iset.tn')[0];
     expect(reloadedReservations.annuler(savedReservation.id, 'etudiant@iset.tn')).toBe(true);
 
-    const afterCancellation = TestBed.runInInjectionContext(() => new Reservations());
-    const afterCancellationEvents = TestBed.runInInjectionContext(() => new Evenements());
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({});
+    const afterCancellation = TestBed.inject(Reservations);
+    const afterCancellationEvents = TestBed.inject(Evenements);
     expect(afterCancellation.reservations()).toHaveLength(0);
     expect(afterCancellationEvents.getEvenement(1)?.placesReservees).toBe(initialPlaces);
   });

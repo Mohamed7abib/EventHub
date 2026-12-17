@@ -7,10 +7,12 @@ export function nomCompletValidator(): ValidatorFn {
   };
 }
 
-export function placesRestantesValidator(placesRestantes: number): ValidatorFn {
+export function placesDisponibles(placesRestantes: number): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
     const nombre = Number(control.value);
     if (!Number.isInteger(nombre) || nombre < 1 || nombre > 4) return null;
     return nombre <= placesRestantes ? null : { placesInsuffisantes: { placesRestantes } };
   };
 }
+
+export const placesRestantesValidator = placesDisponibles;
