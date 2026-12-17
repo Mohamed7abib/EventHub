@@ -10,6 +10,7 @@ import { NouvelEvenement } from './pages/nouvel-evenement/nouvel-evenement';
 
 describe('Phase 6 event creation', () => {
   beforeEach(() => {
+    localStorage.clear();
     TestBed.configureTestingModule({
       providers: [provideRouter(routes, withComponentInputBinding())],
     });

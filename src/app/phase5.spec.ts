@@ -12,6 +12,7 @@ import { nomCompletValidator, placesRestantesValidator } from './validateurs/res
 
 describe('Phase 5 reservations', () => {
   beforeEach(() => {
+    localStorage.clear();
     TestBed.configureTestingModule({
       providers: [provideRouter(routes, withComponentInputBinding())],
     });

@@ -9,6 +9,7 @@ import { Session } from './services/session';
 
 describe('Phase 4 authentication and guards', () => {
   beforeEach(() => {
+    localStorage.clear();
     TestBed.configureTestingModule({
       providers: [provideRouter(routes)],
     });

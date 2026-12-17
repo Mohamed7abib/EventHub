@@ -1,13 +1,21 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { Categorie } from '../modeles/categorie';
 import { EVENEMENTS_INITIAUX } from '../donnees/evenements';
 import { Evenement } from '../modeles/evenement';
+import { StockageLocal } from './stockage-local';
 
 export type NouvelEvenement = Omit<Evenement, 'id' | 'placesReservees'>;
 
+const CLE_EVENEMENTS = 'eventhub.evenements.v1';
+
 @Injectable({ providedIn: 'root' })
 export class Evenements {
-  private readonly _evenements = signal<Evenement[]>(EVENEMENTS_INITIAUX.map((evenement) => ({ ...evenement })));
+  private readonly stockage = inject(StockageLocal);
+  private readonly _evenements = signal<Evenement[]>(
+    this.stockage.lire(CLE_EVENEMENTS, estListeEvenements, () =>
+      EVENEMENTS_INITIAUX.map((evenement) => ({ ...evenement })),
+    ).map((evenement) => ({ ...evenement })),
+  );
   readonly evenements = this._evenements.asReadonly();
 
   getEvenement(id: number): Evenement | undefined {
@@ -19,7 +27,7 @@ export class Evenements {
   }
 
   ajouter(evenement: Evenement): void {
-    this._evenements.update((evenements) => [...evenements, { ...evenement }]);
+    this.remplacerEvenements([...this._evenements(), { ...evenement }]);
   }
 
   creer(donnees: NouvelEvenement): Evenement {
@@ -30,18 +38,20 @@ export class Evenements {
       id: evenements.reduce((maximum, item) => Math.max(maximum, item.id), 0) + 1,
       placesReservees: 0,
     };
-    this._evenements.update((actuels) => [...actuels, evenement]);
+    this.remplacerEvenements([...evenements, evenement]);
     return evenement;
   }
 
   modifier(evenementModifie: Evenement): void {
-    this._evenements.update((evenements) =>
-      evenements.map((evenement) => evenement.id === evenementModifie.id ? { ...evenementModifie } : evenement),
+    this.remplacerEvenements(
+      this._evenements().map((evenement) =>
+        evenement.id === evenementModifie.id ? { ...evenementModifie } : evenement,
+      ),
     );
   }
 
   supprimer(id: number): void {
-    this._evenements.update((evenements) => evenements.filter((evenement) => evenement.id !== id));
+    this.remplacerEvenements(this._evenements().filter((evenement) => evenement.id !== id));
   }
 
   placesRestantes(evenement: Evenement): number {
@@ -74,4 +84,37 @@ export class Evenements {
       throw new Error('La capacité doit être un entier d’au moins 5.');
     }
   }
+
+  private remplacerEvenements(evenements: Evenement[]): void {
+    const copie = evenements.map((evenement) => ({ ...evenement }));
+    this._evenements.set(copie);
+    this.stockage.enregistrer(CLE_EVENEMENTS, copie);
+  }
+}
+
+function estListeEvenements(valeur: unknown): valeur is Evenement[] {
+  return Array.isArray(valeur) && valeur.every(estEvenement);
+}
+
+function estEvenement(valeur: unknown): valeur is Evenement {
+  if (!estObjet(valeur)) return false;
+  return Number.isInteger(valeur['id']) &&
+    typeof valeur['titre'] === 'string' &&
+    typeof valeur['description'] === 'string' &&
+    estCategorie(valeur['categorie']) &&
+    typeof valeur['club'] === 'string' &&
+    typeof valeur['date'] === 'string' &&
+    typeof valeur['lieu'] === 'string' &&
+    Number.isInteger(valeur['capacite']) &&
+    Number.isInteger(valeur['placesReservees']) &&
+    typeof valeur['gratuit'] === 'boolean';
+}
+
+function estCategorie(valeur: unknown): valeur is Categorie {
+  return valeur === 'atelier' || valeur === 'conference' ||
+    valeur === 'competition' || valeur === 'sortie';
+}
+
+function estObjet(valeur: unknown): valeur is Record<string, unknown> {
+  return typeof valeur === 'object' && valeur !== null && !Array.isArray(valeur);
 }
